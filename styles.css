@@ -1,6 +1,15 @@
 /* ==========================================================================
-   Rediss Pages — Material Design 2 (Flat / Outlined) + Telegram Theme Colors
+   Rediss Pages — Ultra-Flat Material Design 2 + Telegram Theme Colors
    ========================================================================== */
+
+@font-face {
+  font-family: "Google Sans Flex";
+  src: url("./fonts/GoogleSansFlex.woff2") format("woff2");
+  font-weight: 1 1000;
+  font-stretch: 25% 151%;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
   /* Telegram Light Theme defaults (overridden by --tg-theme-* inside Mini App) */
@@ -14,15 +23,11 @@
   --tg-button: var(--tg-theme-button-color, #2481cc);
   --tg-button-text: var(--tg-theme-button-text-color, #ffffff);
   --tg-header-text: var(--tg-theme-section-header-text-color, #2481cc);
-  --tg-separator: var(--tg-theme-section-separator-color, #e0e0e0);
 
-  /* Derived flat surfaces & hairline borders */
+  /* Flat tonal surfaces (zero borders/strokes) */
   --surface: var(--tg-section-bg);
   --surface-alt: var(--tg-secondary-bg);
-  --border: color-mix(in srgb, var(--tg-text) 12%, transparent);
-  --border-strong: color-mix(in srgb, var(--tg-text) 20%, transparent);
   --accent-soft: color-mix(in srgb, var(--tg-button) 10%, transparent);
-  --accent-soft-hover: color-mix(in srgb, var(--tg-button) 16%, transparent);
   --ripple: color-mix(in srgb, var(--tg-text) 6%, transparent);
 
   /* Material Design 2 geometry */
@@ -32,7 +37,7 @@
   --container-max: 720px;
 
   /* Typography */
-  --font-sans: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Google Sans Flex", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
 }
 
 /* Automatic dark fallback when opened outside Telegram */
@@ -48,7 +53,6 @@
     --tg-button: var(--tg-theme-button-color, #5288c1);
     --tg-button-text: var(--tg-theme-button-text-color, #ffffff);
     --tg-header-text: var(--tg-theme-section-header-text-color, #6ab3f3);
-    --tg-separator: var(--tg-theme-section-separator-color, #333333);
   }
 }
 
@@ -64,7 +68,6 @@
   --tg-button: #5288c1;
   --tg-button-text: #ffffff;
   --tg-header-text: #6ab3f3;
-  --tg-separator: #333333;
 }
 
 :root[data-theme="light"] {
@@ -78,7 +81,6 @@
   --tg-button: #2481cc;
   --tg-button-text: #ffffff;
   --tg-header-text: #2481cc;
-  --tg-separator: #e0e0e0;
 }
 
 /* Reset */
@@ -99,10 +101,19 @@ body {
   background-color: var(--surface-alt);
   color: var(--tg-text);
   font-family: var(--font-sans);
+  font-variation-settings: "ROND" 100;
   font-size: 15px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-sans);
+  font-variation-settings: "ROND" 100;
 }
 
 a {
@@ -115,9 +126,10 @@ a:hover {
 }
 
 a:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--tg-button);
-  outline-offset: 2px;
+button:focus-visible,
+summary:focus-visible {
+  outline: none;
+  background-color: var(--accent-soft);
 }
 
 /* ==========================================================================
@@ -129,7 +141,6 @@ button:focus-visible {
   top: 0;
   z-index: 20;
   background-color: var(--surface);
-  border-bottom: 1px solid var(--border);
   padding-top: env(safe-area-inset-top, 0px);
 }
 
@@ -167,28 +178,27 @@ button:focus-visible {
 
 .brand__text {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 8px;
   min-width: 0;
 }
 
 .brand__name {
   font-size: 18px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--tg-text);
-  letter-spacing: 0.005em;
   white-space: nowrap;
 }
 
 .brand__tag {
   font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--tg-header-text);
-  border: 1px solid var(--border);
+  background-color: var(--accent-soft);
   border-radius: var(--radius-sm);
-  padding: 2px 6px;
+  padding: 2px 7px;
   white-space: nowrap;
 }
 
@@ -196,7 +206,7 @@ button:focus-visible {
   width: 36px;
   height: 36px;
   padding: 0;
-  border: 1px solid transparent;
+  border: none;
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--tg-hint);
@@ -204,7 +214,7 @@ button:focus-visible {
   place-items: center;
   cursor: pointer;
   flex-shrink: 0;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .icon-btn:hover {
@@ -213,7 +223,7 @@ button:focus-visible {
 }
 
 .icon-btn:active {
-  background-color: var(--border);
+  background-color: var(--accent-soft);
 }
 
 .icon-btn svg {
@@ -235,16 +245,15 @@ button:focus-visible {
   padding: 16px 16px 32px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 /* ==========================================================================
-   MD2 Outlined Flat Cards
+   Ultra-Flat MD2 Cards (no borders, no shadows)
    ========================================================================== */
 
 .card {
   background-color: var(--surface);
-  border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 20px;
 }
@@ -254,7 +263,7 @@ button:focus-visible {
   margin: 0 0 8px;
   font-size: 24px;
   line-height: 1.25;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--tg-text);
 }
@@ -278,13 +287,11 @@ button:focus-visible {
   gap: 6px;
   height: 28px;
   padding: 0 10px;
-  border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  background-color: transparent;
+  background-color: var(--surface-alt);
   color: var(--tg-subtitle);
   font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.01em;
   white-space: nowrap;
 }
 
@@ -295,59 +302,85 @@ button:focus-visible {
   background-color: var(--tg-button);
 }
 
-/* Table of Contents */
+/* Collapsible vertical Table of Contents */
 .toc {
+  padding: 0;
+  overflow: hidden;
+}
+
+.toc__summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   padding: 14px 20px;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.15s ease;
+}
+
+.toc__summary::-webkit-details-marker {
+  display: none;
+}
+
+.toc__summary:hover {
+  background-color: var(--ripple);
 }
 
 .toc__label {
-  margin: 0 0 10px;
-  font-size: 11px;
-  font-weight: 500;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
   color: var(--tg-header-text);
+}
+
+.toc__chevron {
+  width: 18px;
+  height: 18px;
+  color: var(--tg-hint);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.toc[open] .toc__chevron {
+  transform: rotate(180deg);
 }
 
 .toc__list {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 12px 12px;
 }
 
 .toc__link {
-  display: inline-flex;
-  align-items: center;
-  padding: 5px 10px;
-  font-size: 13px;
+  display: block;
+  padding: 8px 10px;
+  font-size: 14px;
   color: var(--tg-text);
   background-color: var(--surface-alt);
-  border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   text-decoration: none;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .toc__link:hover {
   background-color: var(--accent-soft);
-  border-color: var(--tg-button);
   color: var(--tg-link);
   text-decoration: none;
 }
 
 /* Sections */
 .doc-sections {
-  padding: 0;
-  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .doc-section {
-  padding: 20px;
   scroll-margin-top: calc(var(--topbar-height) + 12px);
-}
-
-.doc-section + .doc-section {
-  border-top: 1px solid var(--border);
 }
 
 .doc-section__header {
@@ -371,7 +404,7 @@ button:focus-visible {
 .doc-section__title {
   margin: 0;
   font-size: 17px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.35;
   color: var(--tg-text);
 }
@@ -411,8 +444,7 @@ button:focus-visible {
   margin-top: 12px;
   padding: 12px 14px;
   background-color: var(--accent-soft);
-  border-left: 3px solid var(--tg-button);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  border-radius: var(--radius-sm);
   font-size: 13.5px;
   line-height: 1.5;
   color: var(--tg-text);
@@ -424,81 +456,7 @@ code {
   padding: 1px 5px;
   border-radius: var(--radius-sm);
   background-color: var(--surface-alt);
-  border: 1px solid var(--border);
   color: var(--tg-text);
-}
-
-/* ==========================================================================
-   Flat MD2 Buttons
-   ========================================================================== */
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  height: 40px;
-  padding: 0 18px;
-  border-radius: var(--radius-sm);
-  font-family: var(--font-sans);
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  text-decoration: none;
-  cursor: pointer;
-  border: 1px solid transparent;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
-  white-space: nowrap;
-}
-
-.btn:hover {
-  text-decoration: none;
-}
-
-.btn--contained {
-  background-color: var(--tg-button);
-  color: var(--tg-button-text);
-}
-
-.btn--contained:hover {
-  opacity: 0.92;
-}
-
-.btn--outlined {
-  background-color: transparent;
-  border-color: var(--border-strong);
-  color: var(--tg-link);
-}
-
-.btn--outlined:hover {
-  background-color: var(--accent-soft);
-  border-color: var(--tg-button);
-}
-
-.btn--text {
-  background-color: transparent;
-  color: var(--tg-hint);
-  padding: 0 12px;
-}
-
-.btn--text:hover {
-  background-color: var(--ripple);
-  color: var(--tg-text);
-}
-
-.btn--close {
-  display: none;
-}
-
-.is-in-telegram .btn--close {
-  display: inline-flex;
 }
 
 /* ==========================================================================
@@ -506,18 +464,8 @@ code {
    ========================================================================== */
 
 .footer {
-  padding: 16px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.footer__row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  padding: 14px 20px;
+  text-align: center;
 }
 
 .footer__meta {
@@ -543,15 +491,19 @@ code {
     padding: 16px;
   }
 
-  .doc-section {
-    padding: 16px;
+  .toc {
+    padding: 0;
+  }
+
+  .toc__summary {
+    padding: 12px 16px;
+  }
+
+  .toc__list {
+    padding: 0 10px 10px;
   }
 
   .doc-header__title {
     font-size: 21px;
-  }
-
-  .actions .btn {
-    flex: 1 1 auto;
   }
 }

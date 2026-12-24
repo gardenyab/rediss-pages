@@ -42,20 +42,4 @@
       localStorage.setItem("rediss-theme", next);
     });
   }
-
-  // Close button for Telegram Mini App
-  const closeBtn = document.getElementById("closeAppBtn");
-  if (closeBtn && inTelegram) {
-    closeBtn.addEventListener("click", function () {
-      tg.close();
-    });
-  }
-
-  // Back-to-top button
-  const topBtn = document.getElementById("scrollTopBtn");
-  if (topBtn) {
-    topBtn.addEventListener("click", function () {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-  }
 })();
