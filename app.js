@@ -2,6 +2,7 @@
   "use strict";
 
   const root = document.documentElement;
+  const page = document.body.getAttribute("data-page") || "home";
   const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
   const inTelegram = Boolean(tg && tg.initData !== undefined && tg.platform && tg.platform !== "unknown");
 
@@ -46,8 +47,10 @@
   // Internationalization (RU / EN)
   const TRANSLATIONS = {
     ru: {
-      pageTitle: "EULA — Rediss",
-      metaDesc: "Пользовательское соглашение (EULA) для Telegram-бота Rediss.",
+      homeTitle: "Rediss — Telegram-бот",
+      homeMetaDesc: "Rediss — многофункциональный Telegram-бот для модерации чатов и работы с разметкой сообщений.",
+      eulaTitle: "EULA — Rediss",
+      eulaMetaDesc: "Пользовательское соглашение (EULA) для Telegram-бота Rediss.",
       menuOpen: "Открыть меню",
       menuClose: "Закрыть меню",
       themeToggle: "Переключить тему",
@@ -55,7 +58,20 @@
       navSectionsAria: "Разделы сайта",
       navSections: "Разделы",
       navAbout: "О боте",
-      navSoon: "Скоро",
+      // Home / About
+      heroLead: "Многофункциональный Telegram-бот для модерации чатов и удобной работы с разметкой сообщений.",
+      addToChat: "Добавить в чат",
+      openEula: "Открыть EULA",
+      featuresAria: "Возможности",
+      f1Title: "Модерация чатов",
+      f1Desc: "Инструменты для поддержания порядка и удобного управления групповыми чатами.",
+      f3Title: "Минимум данных",
+      f3Desc: "Обрабатываются только необходимые данные Telegram. Без рекламы и передачи третьим лицам.",
+      quickInfoTitle: "Основная информация",
+      infoBot: "Бот",
+      infoDev: "Разработчик",
+      infoAgreement: "Соглашение",
+      // EULA
       docTitle: "Пользовательское соглашение (EULA)",
       docLead: 'Настоящее соглашение регулирует использование Telegram-бота <strong>Rediss</strong> и его команд для работы с чатами.',
       updated: "Обновлено: 24 декабря 2026",
@@ -101,8 +117,10 @@
       langBtnAria: "Switch language to English"
     },
     en: {
-      pageTitle: "EULA — Rediss",
-      metaDesc: "End User License Agreement (EULA) for the Rediss Telegram bot.",
+      homeTitle: "Rediss — Telegram Bot",
+      homeMetaDesc: "Rediss is a multifunctional Telegram bot for chat moderation and message markup tools.",
+      eulaTitle: "EULA — Rediss",
+      eulaMetaDesc: "End User License Agreement (EULA) for the Rediss Telegram bot.",
       menuOpen: "Open menu",
       menuClose: "Close menu",
       themeToggle: "Toggle theme",
@@ -110,7 +128,20 @@
       navSectionsAria: "Site sections",
       navSections: "Sections",
       navAbout: "About",
-      navSoon: "Soon",
+      // Home / About
+      heroLead: "A multifunctional Telegram bot for chat moderation and convenient message markup tools.",
+      addToChat: "Add to Chat",
+      openEula: "Read EULA",
+      featuresAria: "Features",
+      f1Title: "Chat moderation",
+      f1Desc: "Tools designed to keep group chats organized and easy to manage.",
+      f3Title: "Minimal data",
+      f3Desc: "Processes only the Telegram data needed to run commands. No ads or third-party sharing.",
+      quickInfoTitle: "Quick info",
+      infoBot: "Bot",
+      infoDev: "Developer",
+      infoAgreement: "Agreement",
+      // EULA
       docTitle: "End User License Agreement (EULA)",
       docLead: 'This agreement governs your use of the <strong>Rediss</strong> Telegram bot and its chat management commands.',
       updated: "Updated: December 24, 2026",
@@ -185,8 +216,10 @@
     const dict = TRANSLATIONS[lang] || TRANSLATIONS.ru;
     currentLang = lang;
     root.setAttribute("lang", lang);
-    document.title = dict.pageTitle;
-    if (metaDesc) metaDesc.setAttribute("content", dict.metaDesc);
+    document.title = page === "eula" ? dict.eulaTitle : dict.homeTitle;
+    if (metaDesc) {
+      metaDesc.setAttribute("content", page === "eula" ? dict.eulaMetaDesc : dict.homeMetaDesc);
+    }
 
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       const key = el.getAttribute("data-i18n");
@@ -223,7 +256,7 @@
     });
   }
 
-  // Animated collapsible Table of Contents
+  // Animated collapsible Table of Contents (EULA page)
   const toc = document.getElementById("toc");
   const tocToggle = document.getElementById("tocToggle");
   const tocPanel = document.getElementById("tocPanel");
@@ -234,6 +267,31 @@
       tocToggle.setAttribute("aria-expanded", String(isOpen));
       tocPanel.setAttribute("aria-hidden", String(!isOpen));
     });
+  }
+
+  // Scroll-reveal animations
+  const revealEls = document.querySelectorAll(".reveal");
+  if (revealEls.length > 0) {
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+      );
+      revealEls.forEach(function (el) {
+        observer.observe(el);
+      });
+    } else {
+      revealEls.forEach(function (el) {
+        el.classList.add("is-visible");
+      });
+    }
   }
 
   // Mobile navigation drawer
