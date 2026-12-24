@@ -34,7 +34,7 @@
   /* Material Design 2 geometry */
   --radius-sm: 4px;
   --radius-md: 8px;
-  --topbar-height: 56px;
+  --topbar-height: 48px;
   --sidebar-width: 260px;
   --shell-max: 1120px;
   --content-max: 760px;
@@ -172,6 +172,38 @@ button:focus-visible {
   min-width: 0;
 }
 
+.app-bar__right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.lang-btn {
+  height: 32px;
+  min-width: 40px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-alt);
+  color: var(--tg-text);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.lang-btn:hover {
+  background-color: var(--accent-soft);
+  color: var(--tg-link);
+}
+
+.lang-btn:active {
+  background-color: var(--accent-soft-hover);
+}
+
 .brand {
   display: flex;
   align-items: center;
@@ -180,8 +212,8 @@ button:focus-visible {
 }
 
 .brand__logo {
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   border-radius: var(--radius-sm);
   background-color: var(--tg-button);
   color: var(--tg-button-text);
@@ -189,7 +221,7 @@ button:focus-visible {
   place-items: center;
   flex-shrink: 0;
   font-weight: 700;
-  font-size: 16px;
+  font-size: 15px;
   letter-spacing: -0.02em;
 }
 
@@ -233,8 +265,8 @@ button:focus-visible {
 }
 
 .icon-btn {
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   padding: 0;
   border: none;
   border-radius: var(--radius-sm);
@@ -467,13 +499,6 @@ button:focus-visible {
   white-space: nowrap;
 }
 
-.chip__dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: var(--tg-button);
-}
-
 /* ==========================================================================
    Animated Collapsible Table of Contents
    ========================================================================== */
@@ -679,47 +704,57 @@ code {
 }
 
 /* ==========================================================================
-   Desktop adaptation (>= 960px): persistent flat left sidebar
+   Desktop adaptation (>= 960px): full-height flat left sidebar
    ========================================================================== */
 
 @media (min-width: 960px) {
-  .app-bar__inner {
-    padding: 0 24px;
+  .app-bar {
+    padding-left: var(--sidebar-width);
   }
 
+  .app-bar__inner {
+    max-width: none;
+    padding: 0 28px;
+  }
+
+  .app-bar .brand__logo,
+  .app-bar .brand__name,
   .menu-toggle,
   .sidebar__close,
-  .sidebar__head,
   .scrim {
     display: none;
   }
 
   .layout {
-    display: grid;
-    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
-    align-items: start;
-    gap: 16px;
-    padding: 20px 24px 40px;
+    max-width: none;
+    padding: 20px 28px 40px calc(var(--sidebar-width) + 28px);
   }
 
   .sidebar {
-    position: sticky;
-    top: calc(var(--topbar-height) + 20px);
-    width: auto;
-    height: auto;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 30;
+    width: var(--sidebar-width);
+    height: 100dvh;
     transform: none;
     transition: none;
-    border-radius: var(--radius-md);
-    padding: 0;
+    border-radius: 0;
   }
 
   .sidebar__panel {
-    height: auto;
+    height: 100%;
     padding: 12px;
   }
 
+  .sidebar__head {
+    display: flex;
+    padding: 2px 6px 10px;
+  }
+
   .container {
-    margin: 0;
+    margin: 0 auto;
     padding: 0;
     max-width: var(--content-max);
     gap: 12px;
