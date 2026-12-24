@@ -5,8 +5,7 @@
 @font-face {
   font-family: "Google Sans Flex";
   src: url("./fonts/GoogleSansFlex.woff2") format("woff2");
-  font-weight: 1 1000;
-  font-stretch: 25% 151%;
+  font-weight: 400 700;
   font-style: normal;
   font-display: swap;
 }
@@ -28,13 +27,20 @@
   --surface: var(--tg-section-bg);
   --surface-alt: var(--tg-secondary-bg);
   --accent-soft: color-mix(in srgb, var(--tg-button) 10%, transparent);
+  --accent-soft-hover: color-mix(in srgb, var(--tg-button) 15%, transparent);
   --ripple: color-mix(in srgb, var(--tg-text) 6%, transparent);
+  --scrim: rgba(0, 0, 0, 0.36);
 
   /* Material Design 2 geometry */
   --radius-sm: 4px;
   --radius-md: 8px;
   --topbar-height: 56px;
-  --container-max: 720px;
+  --sidebar-width: 260px;
+  --shell-max: 1120px;
+  --content-max: 760px;
+
+  /* Easing */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
 
   /* Typography */
   --font-sans: "Google Sans Flex", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
@@ -53,6 +59,7 @@
     --tg-button: var(--tg-theme-button-color, #5288c1);
     --tg-button-text: var(--tg-theme-button-text-color, #ffffff);
     --tg-header-text: var(--tg-theme-section-header-text-color, #6ab3f3);
+    --scrim: rgba(0, 0, 0, 0.56);
   }
 }
 
@@ -68,6 +75,7 @@
   --tg-button: #5288c1;
   --tg-button-text: #ffffff;
   --tg-header-text: #6ab3f3;
+  --scrim: rgba(0, 0, 0, 0.56);
 }
 
 :root[data-theme="light"] {
@@ -81,6 +89,7 @@
   --tg-button: #2481cc;
   --tg-button-text: #ffffff;
   --tg-header-text: #2481cc;
+  --scrim: rgba(0, 0, 0, 0.36);
 }
 
 /* Reset */
@@ -101,11 +110,14 @@ body {
   background-color: var(--surface-alt);
   color: var(--tg-text);
   font-family: var(--font-sans);
-  font-variation-settings: "ROND" 100;
   font-size: 15px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+body.drawer-open {
+  overflow: hidden;
 }
 
 button,
@@ -113,7 +125,6 @@ input,
 select,
 textarea {
   font-family: var(--font-sans);
-  font-variation-settings: "ROND" 100;
 }
 
 a {
@@ -126,8 +137,7 @@ a:hover {
 }
 
 a:focus-visible,
-button:focus-visible,
-summary:focus-visible {
+button:focus-visible {
   outline: none;
   background-color: var(--accent-soft);
 }
@@ -145,14 +155,21 @@ summary:focus-visible {
 }
 
 .app-bar__inner {
-  max-width: var(--container-max);
+  max-width: var(--shell-max);
   height: var(--topbar-height);
   margin: 0 auto;
-  padding: 0 16px;
+  padding: 0 12px 0 10px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+}
+
+.app-bar__left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
 }
 
 .brand {
@@ -183,10 +200,23 @@ summary:focus-visible {
   min-width: 0;
 }
 
+.brand__stack {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  min-width: 0;
+}
+
 .brand__name {
   font-size: 18px;
   font-weight: 600;
   color: var(--tg-text);
+  white-space: nowrap;
+}
+
+.brand__sub {
+  font-size: 12px;
+  color: var(--tg-hint);
   white-space: nowrap;
 }
 
@@ -203,8 +233,8 @@ summary:focus-visible {
 }
 
 .icon-btn {
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   padding: 0;
   border: none;
   border-radius: var(--radius-sm);
@@ -227,8 +257,8 @@ summary:focus-visible {
 }
 
 .icon-btn svg {
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
 }
 
 .is-in-telegram .theme-toggle {
@@ -236,11 +266,153 @@ summary:focus-visible {
 }
 
 /* ==========================================================================
+   Navigation Drawer (Mobile) & Persistent Sidebar (Desktop)
+   ========================================================================== */
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background-color: var(--scrim);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s var(--ease-standard);
+}
+
+.scrim.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.layout {
+  width: 100%;
+  max-width: var(--shell-max);
+  margin: 0 auto;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 50;
+  width: min(var(--sidebar-width), 84vw);
+  background-color: var(--surface);
+  transform: translateX(-100%);
+  transition: transform 0.28s var(--ease-standard);
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.sidebar.is-open {
+  transform: translateX(0);
+}
+
+.sidebar__panel {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  gap: 12px;
+}
+
+.sidebar__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 4px 8px;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.nav__label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tg-hint);
+  padding: 4px 12px 6px;
+}
+
+.nav__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  color: var(--tg-text);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav__item:hover {
+  background-color: var(--ripple);
+  text-decoration: none;
+}
+
+.nav__item.is-active {
+  background-color: var(--accent-soft);
+  color: var(--tg-link);
+}
+
+.nav__item.is-active:hover {
+  background-color: var(--accent-soft-hover);
+}
+
+.nav__item.is-disabled {
+  color: var(--tg-hint);
+  cursor: default;
+}
+
+.nav__item.is-disabled:hover {
+  background-color: transparent;
+}
+
+.nav__icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+
+.nav__text {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nav__badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--tg-hint);
+  background-color: var(--surface-alt);
+  border-radius: var(--radius-sm);
+  padding: 2px 6px;
+  flex-shrink: 0;
+}
+
+.sidebar__footer {
+  padding-top: 8px;
+}
+
+/* ==========================================================================
    Main Container
    ========================================================================== */
 
 .container {
-  max-width: var(--container-max);
+  width: 100%;
+  max-width: var(--content-max);
   margin: 0 auto;
   padding: 16px 16px 32px;
   display: flex;
@@ -302,14 +474,19 @@ summary:focus-visible {
   background-color: var(--tg-button);
 }
 
-/* Collapsible vertical Table of Contents */
+/* ==========================================================================
+   Animated Collapsible Table of Contents
+   ========================================================================== */
+
 .toc {
   padding: 0;
   overflow: hidden;
 }
 
 .toc__summary {
-  list-style: none;
+  width: 100%;
+  border: none;
+  background: transparent;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -317,11 +494,8 @@ summary:focus-visible {
   padding: 14px 20px;
   cursor: pointer;
   user-select: none;
+  text-align: left;
   transition: background-color 0.15s ease;
-}
-
-.toc__summary::-webkit-details-marker {
-  display: none;
 }
 
 .toc__summary:hover {
@@ -340,12 +514,35 @@ summary:focus-visible {
   width: 18px;
   height: 18px;
   color: var(--tg-hint);
-  transition: transform 0.2s ease;
+  transition: transform 0.28s var(--ease-standard);
   flex-shrink: 0;
 }
 
-.toc[open] .toc__chevron {
+.toc.is-open .toc__chevron {
   transform: rotate(180deg);
+}
+
+.toc__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s var(--ease-standard);
+}
+
+.toc.is-open .toc__panel {
+  grid-template-rows: 1fr;
+}
+
+.toc__inner {
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.22s var(--ease-standard), transform 0.3s var(--ease-standard);
+}
+
+.toc.is-open .toc__inner {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .toc__list {
@@ -372,7 +569,10 @@ summary:focus-visible {
   text-decoration: none;
 }
 
-/* Sections */
+/* ==========================================================================
+   Sections
+   ========================================================================== */
+
 .doc-sections {
   display: flex;
   flex-direction: column;
@@ -380,7 +580,7 @@ summary:focus-visible {
 }
 
 .doc-section {
-  scroll-margin-top: calc(var(--topbar-height) + 12px);
+  scroll-margin-top: calc(var(--topbar-height) + 16px);
 }
 
 .doc-section__header {
@@ -465,7 +665,7 @@ code {
 
 .footer {
   padding: 14px 20px;
-  text-align: center;
+  text-align: left;
 }
 
 .footer__meta {
@@ -479,7 +679,87 @@ code {
 }
 
 /* ==========================================================================
-   Responsive tweaks
+   Desktop adaptation (>= 960px): persistent flat left sidebar
+   ========================================================================== */
+
+@media (min-width: 960px) {
+  .app-bar__inner {
+    padding: 0 24px;
+  }
+
+  .menu-toggle,
+  .sidebar__close,
+  .sidebar__head,
+  .scrim {
+    display: none;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+    padding: 20px 24px 40px;
+  }
+
+  .sidebar {
+    position: sticky;
+    top: calc(var(--topbar-height) + 20px);
+    width: auto;
+    height: auto;
+    transform: none;
+    transition: none;
+    border-radius: var(--radius-md);
+    padding: 0;
+  }
+
+  .sidebar__panel {
+    height: auto;
+    padding: 12px;
+  }
+
+  .container {
+    margin: 0;
+    padding: 0;
+    max-width: var(--content-max);
+    gap: 12px;
+  }
+
+  .card {
+    padding: 24px 28px;
+  }
+
+  .toc {
+    padding: 0;
+  }
+
+  .toc__summary {
+    padding: 16px 28px;
+  }
+
+  .toc__list {
+    padding: 0 16px 16px;
+  }
+
+  .doc-header__title {
+    font-size: 28px;
+  }
+
+  .doc-section__title {
+    font-size: 18px;
+  }
+
+  .doc-sections {
+    gap: 12px;
+  }
+
+  .footer {
+    padding: 16px 28px;
+  }
+}
+
+/* ==========================================================================
+   Small mobile tweaks
    ========================================================================== */
 
 @media (max-width: 520px) {
@@ -505,5 +785,20 @@ code {
 
   .doc-header__title {
     font-size: 21px;
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .toc__panel,
+  .toc__inner,
+  .toc__chevron,
+  .sidebar,
+  .scrim {
+    transition: none;
   }
 }

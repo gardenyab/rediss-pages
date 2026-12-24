@@ -42,4 +42,63 @@
       localStorage.setItem("rediss-theme", next);
     });
   }
+
+  // Animated collapsible Table of Contents
+  const toc = document.getElementById("toc");
+  const tocToggle = document.getElementById("tocToggle");
+  const tocPanel = document.getElementById("tocPanel");
+
+  if (toc && tocToggle && tocPanel) {
+    tocToggle.addEventListener("click", function () {
+      const isOpen = toc.classList.toggle("is-open");
+      tocToggle.setAttribute("aria-expanded", String(isOpen));
+      tocPanel.setAttribute("aria-hidden", String(!isOpen));
+    });
+  }
+
+  // Mobile navigation drawer
+  const sidebar = document.getElementById("sidebar");
+  const scrim = document.getElementById("scrim");
+  const menuToggle = document.getElementById("menuToggle");
+  const menuClose = document.getElementById("menuClose");
+  const desktopMQ = window.matchMedia("(min-width: 960px)");
+
+  function setDrawerOpen(open) {
+    if (!sidebar || !scrim || !menuToggle) return;
+    if (desktopMQ.matches && open) return;
+    sidebar.classList.toggle("is-open", open);
+    scrim.classList.toggle("is-visible", open);
+    document.body.classList.toggle("drawer-open", open);
+    menuToggle.setAttribute("aria-expanded", String(open));
+  }
+
+  if (menuToggle) {
+    menuToggle.addEventListener("click", function () {
+      setDrawerOpen(!sidebar.classList.contains("is-open"));
+    });
+  }
+
+  if (menuClose) {
+    menuClose.addEventListener("click", function () {
+      setDrawerOpen(false);
+    });
+  }
+
+  if (scrim) {
+    scrim.addEventListener("click", function () {
+      setDrawerOpen(false);
+    });
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && sidebar && sidebar.classList.contains("is-open")) {
+      setDrawerOpen(false);
+    }
+  });
+
+  if (desktopMQ.addEventListener) {
+    desktopMQ.addEventListener("change", function (e) {
+      if (e.matches) setDrawerOpen(false);
+    });
+  }
 })();

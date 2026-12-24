@@ -12,11 +12,28 @@
 <body>
   <header class="app-bar">
     <div class="app-bar__inner">
-      <div class="brand">
-        <div class="brand__logo" aria-hidden="true">R</div>
-        <div class="brand__text">
-          <span class="brand__name">Rediss</span>
-          <span class="brand__tag">EULA</span>
+      <div class="app-bar__left">
+        <button
+          id="menuToggle"
+          class="icon-btn menu-toggle"
+          type="button"
+          aria-label="Открыть меню"
+          aria-controls="sidebar"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+
+        <div class="brand">
+          <div class="brand__logo" aria-hidden="true">R</div>
+          <div class="brand__text">
+            <span class="brand__name">Rediss</span>
+            <span class="brand__tag">EULA</span>
+          </div>
         </div>
       </div>
 
@@ -35,156 +52,230 @@
     </div>
   </header>
 
-  <main class="container">
-    <section class="card doc-header">
-      <h1 class="doc-header__title">Пользовательское соглашение (EULA)</h1>
-      <p class="doc-header__lead">
-        Настоящее соглашение регулирует использование Telegram-бота <strong>Rediss</strong>
-        и его команд для работы с чатами.
-      </p>
-      <div class="meta-row">
-        <span class="chip"><span class="chip__dot" aria-hidden="true"></span>Версия 1.0</span>
-        <span class="chip">Обновлено: 24 декабря 2026</span>
+  <div id="scrim" class="scrim" aria-hidden="true"></div>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar" aria-label="Навигация">
+      <div class="sidebar__panel">
+        <div class="sidebar__head">
+          <div class="brand">
+            <div class="brand__logo" aria-hidden="true">R</div>
+            <div class="brand__stack">
+              <span class="brand__name">Rediss</span>
+              <span class="brand__sub">GardenYabDev</span>
+            </div>
+          </div>
+
+          <button
+            id="menuClose"
+            class="icon-btn sidebar__close"
+            type="button"
+            aria-label="Закрыть меню"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <nav class="nav" aria-label="Разделы сайта">
+          <span class="nav__label">Разделы</span>
+
+          <a class="nav__item is-active" href="./index.html" aria-current="page">
+            <svg class="nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="8" y1="13" x2="16" y2="13"></line>
+              <line x1="8" y1="17" x2="13" y2="17"></line>
+            </svg>
+            <span class="nav__text">EULA</span>
+          </a>
+
+          <span class="nav__item is-disabled" aria-disabled="true">
+            <svg class="nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <line x1="12" y1="11" x2="12" y2="16"></line>
+              <circle cx="12" cy="8" r="0.6" fill="currentColor"></circle>
+            </svg>
+            <span class="nav__text">О боте</span>
+            <span class="nav__badge">Скоро</span>
+          </span>
+        </nav>
+
+        <div class="sidebar__footer">
+          <a class="nav__item" href="https://t.me/GardenYabDev" target="_blank" rel="noopener noreferrer">
+            <svg class="nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 5 2 12.5l7 2.5 2.5 6 4-4.5L21 5z"></path>
+            </svg>
+            <span class="nav__text">@GardenYabDev</span>
+          </a>
+        </div>
       </div>
-    </section>
+    </aside>
 
-    <details class="card toc">
-      <summary class="toc__summary">
-        <span class="toc__label">Содержание</span>
-        <svg class="toc__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polyline points="6 9 12 15 18 9"></polyline>
-        </svg>
-      </summary>
-      <nav class="toc__list" aria-label="Содержание документа">
-        <a class="toc__link" href="#general">1. Общие положения</a>
-        <a class="toc__link" href="#features">2. Назначение и функциональность</a>
-        <a class="toc__link" href="#data">3. Обрабатываемые данные и конфиденциальность</a>
-        <a class="toc__link" href="#rules">4. Правила использования</a>
-        <a class="toc__link" href="#liability">5. Ограничение ответственности</a>
-        <a class="toc__link" href="#changes">6. Изменение условий</a>
-        <a class="toc__link" href="#contacts">7. Контакты</a>
-      </nav>
-    </details>
-
-    <article class="doc-sections">
-      <section class="card doc-section" id="general">
-        <div class="doc-section__header">
-          <span class="doc-section__num">01</span>
-          <h2 class="doc-section__title">Общие положения</h2>
-        </div>
-        <p>
-          Настоящее Пользовательское соглашение (далее — «Соглашение») определяет условия
-          использования Telegram-бота <strong>Rediss</strong> (далее — «Бот»), разрабатываемого
-          <a href="https://t.me/GardenYabDev" target="_blank" rel="noopener noreferrer"><strong>GardenYabDev</strong></a>.
+    <main class="container">
+      <section class="card doc-header">
+        <h1 class="doc-header__title">Пользовательское соглашение (EULA)</h1>
+        <p class="doc-header__lead">
+          Настоящее соглашение регулирует использование Telegram-бота <strong>Rediss</strong>
+          и его команд для работы с чатами.
         </p>
-        <p>
-          Начиная использование Бота (отправляя команду <code>/start</code>, любые другие команды,
-          нажимая встроенные кнопки или добавляя Бота в чат), вы подтверждаете согласие с условиями
-          настоящего Соглашения. Если вы не согласны с условиями, прекратите использование Бота.
-        </p>
-      </section>
-
-      <section class="card doc-section" id="features">
-        <div class="doc-section__header">
-          <span class="doc-section__num">02</span>
-          <h2 class="doc-section__title">Назначение и функциональность</h2>
-        </div>
-        <p>
-          Rediss — многофункциональный Telegram-бот, предназначенный для модерации чатов и
-          предоставления дополнительных возможностей. В состав Бота входят:
-        </p>
-        <ul class="doc-list">
-          <li>базовые команды навигации и управления (например, <code>/start</code> и добавление в групповые чаты);</li>
-          <li>вспомогательные команды для работы с HTML- и rich-разметкой сообщений (например, <code>/source</code>, <code>/rich</code>).</li>
-        </ul>
-        <p>
-          Функциональность Бота активно развивается и может изменяться, дополняться или временно
-          отключаться без предварительного уведомления пользователей.
-        </p>
-      </section>
-
-      <section class="card doc-section" id="data">
-        <div class="doc-section__header">
-          <span class="doc-section__num">03</span>
-          <h2 class="doc-section__title">Обрабатываемые данные и конфиденциальность</h2>
-        </div>
-        <p>
-          Бот обрабатывает только минимальный объём данных, передаваемых платформой Telegram
-          и необходимых для выполнения запрошенных вами команд:
-        </p>
-        <ul class="doc-list">
-          <li>идентификатор пользователя Telegram (<code>user_id</code>) и отображаемое имя (<code>full_name</code>) — для персонализации ответов;</li>
-          <li>текст и разметка сообщений, на которые пользователь явно отвечает при вызове служебных команд.</li>
-        </ul>
-        <p>
-          Данные не передаются третьим лицам и не используются для рекламы, профилирования или рассылок.
-        </p>
-        <div class="note-box">
-          При добавлении новых модулей (включая постоянное хранилище настроек чатов и модерации)
-          настоящий раздел будет обновлён с описанием сохраняемых параметров.
+        <div class="meta-row">
+          <span class="chip"><span class="chip__dot" aria-hidden="true"></span>Версия 1.0</span>
+          <span class="chip">Обновлено: 24 декабря 2026</span>
         </div>
       </section>
 
-      <section class="card doc-section" id="rules">
-        <div class="doc-section__header">
-          <span class="doc-section__num">04</span>
-          <h2 class="doc-section__title">Правила использования</h2>
+      <section class="card toc" id="toc">
+        <button
+          id="tocToggle"
+          class="toc__summary"
+          type="button"
+          aria-expanded="false"
+          aria-controls="tocPanel"
+        >
+          <span class="toc__label">Содержание</span>
+          <svg class="toc__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+
+        <div id="tocPanel" class="toc__panel" aria-hidden="true">
+          <div class="toc__inner">
+            <nav class="toc__list" aria-label="Содержание документа">
+              <a class="toc__link" href="#general">1. Общие положения</a>
+              <a class="toc__link" href="#features">2. Назначение и функциональность</a>
+              <a class="toc__link" href="#data">3. Обрабатываемые данные и конфиденциальность</a>
+              <a class="toc__link" href="#rules">4. Правила использования</a>
+              <a class="toc__link" href="#liability">5. Ограничение ответственности</a>
+              <a class="toc__link" href="#changes">6. Изменение условий</a>
+              <a class="toc__link" href="#contacts">7. Контакты</a>
+            </nav>
+          </div>
         </div>
-        <p>Используя Бота, вы обязуетесь:</p>
-        <ul class="doc-list">
-          <li>соблюдать Условия использования Telegram и применимое законодательство;</li>
-          <li>не использовать Бота для спама, флуда, автоматизированной нагрузки или попыток нарушить его стабильную работу;</li>
-          <li>не пытаться эксплуатировать ошибки или обходить ограничения команд и интерфейсов Бота.</li>
-        </ul>
-        <p>
-          В случае нарушения правил разработчик вправе ограничить доступ пользователя или чата к Боту.
-        </p>
       </section>
 
-      <section class="card doc-section" id="liability">
-        <div class="doc-section__header">
-          <span class="doc-section__num">05</span>
-          <h2 class="doc-section__title">Ограничение ответственности</h2>
-        </div>
-        <p>
-          Бот предоставляется по принципу «как есть» (as is), без каких-либо явных или
-          подразумеваемых гарантий. Разработчик не несёт ответственности за:
-        </p>
-        <ul class="doc-list">
-          <li>временную недоступность Бота, сбои в работе Telegram API или перезапуски сервера;</li>
-          <li>действия администраторов и участников чатов, в которых добавлен Бот;</li>
-          <li>любой прямой или косвенный ущерб, возникший в результате использования или невозможности использования Бота.</li>
-        </ul>
-      </section>
+      <article class="doc-sections">
+        <section class="card doc-section" id="general">
+          <div class="doc-section__header">
+            <span class="doc-section__num">01</span>
+            <h2 class="doc-section__title">Общие положения</h2>
+          </div>
+          <p>
+            Настоящее Пользовательское соглашение (далее — «Соглашение») определяет условия
+            использования Telegram-бота <strong>Rediss</strong> (далее — «Бот»), разрабатываемого
+            <a href="https://t.me/GardenYabDev" target="_blank" rel="noopener noreferrer"><strong>GardenYabDev</strong></a>.
+          </p>
+          <p>
+            Начиная использование Бота (отправляя команду <code>/start</code>, любые другие команды,
+            нажимая встроенные кнопки или добавляя Бота в чат), вы подтверждаете согласие с условиями
+            настоящего Соглашения. Если вы не согласны с условиями, прекратите использование Бота.
+          </p>
+        </section>
 
-      <section class="card doc-section" id="changes">
-        <div class="doc-section__header">
-          <span class="doc-section__num">06</span>
-          <h2 class="doc-section__title">Изменение условий</h2>
-        </div>
-        <p>
-          Разработчик вправе обновлять настоящее Соглашение по мере развития функциональности Бота.
-          Актуальная редакция всегда публикуется на этой странице с обновлённой датой редакции.
-          Продолжение использования Бота после внесения изменений означает ваше согласие с новой версией Соглашения.
-        </p>
-      </section>
+        <section class="card doc-section" id="features">
+          <div class="doc-section__header">
+            <span class="doc-section__num">02</span>
+            <h2 class="doc-section__title">Назначение и функциональность</h2>
+          </div>
+          <p>
+            Rediss — многофункциональный Telegram-бот, предназначенный для модерации чатов и
+            предоставления дополнительных возможностей. В состав Бота входят:
+          </p>
+          <ul class="doc-list">
+            <li>базовые команды навигации и управления (например, <code>/start</code> и добавление в групповые чаты);</li>
+            <li>вспомогательные команды для работы с HTML- и rich-разметкой сообщений (например, <code>/source</code>, <code>/rich</code>).</li>
+          </ul>
+          <p>
+            Функциональность Бота активно развивается и может изменяться, дополняться или временно
+            отключаться без предварительного уведомления пользователей.
+          </p>
+        </section>
 
-      <section class="card doc-section" id="contacts">
-        <div class="doc-section__header">
-          <span class="doc-section__num">07</span>
-          <h2 class="doc-section__title">Контакты</h2>
-        </div>
-        <p>
-          По вопросам работы Бота, предложениям и обратной связи обращайтесь через официальный канал:
-          <a href="https://t.me/GardenYabDev" target="_blank" rel="noopener noreferrer">https://t.me/GardenYabDev</a>.
-        </p>
-      </section>
-    </article>
+        <section class="card doc-section" id="data">
+          <div class="doc-section__header">
+            <span class="doc-section__num">03</span>
+            <h2 class="doc-section__title">Обрабатываемые данные и конфиденциальность</h2>
+          </div>
+          <p>
+            Бот обрабатывает только минимальный объём данных, передаваемых платформой Telegram
+            и необходимых для выполнения запрошенных вами команд:
+          </p>
+          <ul class="doc-list">
+            <li>идентификатор пользователя Telegram (<code>user_id</code>) и отображаемое имя (<code>full_name</code>) — для персонализации ответов;</li>
+            <li>текст и разметка сообщений, на которые пользователь явно отвечает при вызове служебных команд.</li>
+          </ul>
+          <p>
+            Данные не передаются третьим лицам и не используются для рекламы, профилирования или рассылок.
+          </p>
+          <div class="note-box">
+            При добавлении новых модулей (включая постоянное хранилище настроек чатов и модерации)
+            настоящий раздел будет обновлён с описанием сохраняемых параметров.
+          </div>
+        </section>
 
-    <footer class="card footer">
-      <span class="footer__meta">© Rediss · <a href="https://t.me/GardenYabDev" target="_blank" rel="noopener noreferrer">@GardenYabDev</a></span>
-    </footer>
-  </main>
+        <section class="card doc-section" id="rules">
+          <div class="doc-section__header">
+            <span class="doc-section__num">04</span>
+            <h2 class="doc-section__title">Правила использования</h2>
+          </div>
+          <p>Используя Бота, вы обязуетесь:</p>
+          <ul class="doc-list">
+            <li>соблюдать Условия использования Telegram и применимое законодательство;</li>
+            <li>не использовать Бота для спама, флуда, автоматизированной нагрузки или попыток нарушить его стабильную работу;</li>
+            <li>не пытаться эксплуатировать ошибки или обходить ограничения команд и интерфейсов Бота.</li>
+          </ul>
+          <p>
+            В случае нарушения правил разработчик вправе ограничить доступ пользователя или чата к Боту.
+          </p>
+        </section>
+
+        <section class="card doc-section" id="liability">
+          <div class="doc-section__header">
+            <span class="doc-section__num">05</span>
+            <h2 class="doc-section__title">Ограничение ответственности</h2>
+          </div>
+          <p>
+            Бот предоставляется по принципу «как есть» (as is), без каких-либо явных или
+            подразумеваемых гарантий. Разработчик не несёт ответственности за:
+          </p>
+          <ul class="doc-list">
+            <li>временную недоступность Бота, сбои в работе Telegram API или перезапуски сервера;</li>
+            <li>действия администраторов и участников чатов, в которых добавлен Бот;</li>
+            <li>любой прямой или косвенный ущерб, возникший в результате использования или невозможности использования Бота.</li>
+          </ul>
+        </section>
+
+        <section class="card doc-section" id="changes">
+          <div class="doc-section__header">
+            <span class="doc-section__num">06</span>
+            <h2 class="doc-section__title">Изменение условий</h2>
+          </div>
+          <p>
+            Разработчик вправе обновлять настоящее Соглашение по мере развития функциональности Бота.
+            Актуальная редакция всегда публикуется на этой странице с обновлённой датой редакции.
+            Продолжение использования Бота после внесения изменений означает ваше согласие с новой версией Соглашения.
+          </p>
+        </section>
+
+        <section class="card doc-section" id="contacts">
+          <div class="doc-section__header">
+            <span class="doc-section__num">07</span>
+            <h2 class="doc-section__title">Контакты</h2>
+          </div>
+          <p>
+            По вопросам работы Бота, предложениям и обратной связи обращайтесь через официальный канал:
+            <a href="https://t.me/GardenYabDev" target="_blank" rel="noopener noreferrer">https://t.me/GardenYabDev</a>.
+          </p>
+        </section>
+      </article>
+
+      <footer class="card footer">
+        <span class="footer__meta">© Rediss · <a href="https://t.me/GardenYabDev" target="_blank" rel="noopener noreferrer">@GardenYabDev</a></span>
+      </footer>
+    </main>
+  </div>
 
   <script src="./app.js"></script>
 </body>
